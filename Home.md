@@ -34,7 +34,7 @@
 
 ### Where can I find BlockSci's documentation?
 
-Documentation for the Python module is [available here](https://citp.github.io/BlockSci/).
+Documentation for the Python interface is [available here](https://citp.github.io/BlockSci/). Most users will want to use this interface.
 
 <a name="toc-general-cryptocurrencies" />
 
@@ -61,7 +61,7 @@ No. Ethereum's design is fundamentally different from Bitcoin's and thus incompa
 ### Does BlockSci support Omni Layer / Colored Coins / etc.?
 
 BlockSci only handles parsing of the core blockchain layer (layer 1), but exposes any special data stored in the blockchain.
-Thus, for most protocols that build upon layer 1 you can write your own analysis code.
+Thus, for most protocols that build upon layer 1, you can write your own analysis code.
 
 _Related issues:_
 - [How to parse Omni Layer?](https://github.com/citp/BlockSci/issues/197)
@@ -94,7 +94,7 @@ We only provide support for Ubuntu and OSX (MacOS). It may be possible to run Bl
 
 BlockSci provides the fundamental building blocks of address clustering: multi-input clustering with CoinJoin detection and change address clustering with support for various different change address heuristics.
 
-There are, however, many individual cornercases (e.g., MtGox allowing users to import their private keys, breaking the multi-input heuristic) that deserve special consideration in order to prevent the occurrence of large superclusters. To some degree, address clustering today is more art than science, and building such a highly optimized clustering module is out of *our* scope for BlockSci. Anything that goes beyond the basic address clustering described above, you'll need to implement yourself.
+There are, however, many corner cases (e.g., MtGox allowing users to import their private keys, breaking the multi-input heuristic) that require special treatment to prevent the occurrence of "superclusters". Superclusters are extremely large clusters that occur when different clusters collapse into each other due to over-eager address linking. To some degree, address clustering today is more art than science, and building a highly accurate clustering module, while possible, is not in the current roadmap for BlockSci. Anything that goes beyond the basic address clustering described above, you'll need to implement yourself.
 
 Here's some helpful literature on address clustering:
 - [A Fistful of Bitcoins: Characterizing Payments Among
@@ -192,7 +192,7 @@ blocksci.get_miner(chain[300005])
 
 For most standard scripts, BlockSci does not store the full scriptSig and scriptPubKey but instead extracts the important information and stores it as an `Address`. [Docs » Reference » Address Classes » Addresses](https://citp.github.io/BlockSci/reference/addresses/address.html) provides more information about what information is stored. 
 
-Only for non-standard scripts the actual scriptSig and scriptPubKey is stored. For example:
+The actual scriptSig and scriptPubKey are stored only for non-standard scripts. For example:
 ```python
 myout = chain.tx_with_hash("15c2b9bc3b93e0c0a037c5fa8402d0e34e13d3bb0ce7fca65888e5d24e597dcc").outputs[0]
 
