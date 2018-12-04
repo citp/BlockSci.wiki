@@ -179,7 +179,7 @@ Instead, you can use `cluster.type_equiv_size` which does not need to perform th
 
 BlockSci allows to tag address clusters with names, but we don't provide any such tags ourself. There are a few public sources  such as [WalletExplorer](https://www.walletexplorer.com/) or [Blockchain.info](https://www.blockchain.com/btc/tags), but they may not be reliable or complete.
 
-BlockSci can map blocks to pools by looking at the information contained in the coinbase transaction, but [the data we use to identify pools](https://github.com/blockchain/Blockchain-Known-Pools) does not cover all pools/coinbase transactions. Furthermore, there's no guarantee that this information is correct.
+BlockSci can map blocks to pools by looking at the information contained in the coinbase transaction, but [the data we use to identify pools](https://github.com/blockchain/Blockchain-Known-Pools) does not cover all pools/coinbase transactions. Furthermore, there's no guarantee that miners report their identity correctly in the coinbase transaction.
 
 ```python
 blocksci.get_miner(chain[300005])
