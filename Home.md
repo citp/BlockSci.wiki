@@ -73,7 +73,7 @@ _Related issues:_
 We're developing BlockSci on OSX using XCode. You can easily generate an XCode project using `cmake`:
 ```
 mkdir xcode && cd xcode
-cmake -G Xcode ..
+cmake -G Xcode -DOPENSSL_ROOT_DIR=/usr/local/opt/openssl ..
 ```
 
 We don't have any recommendations for IDEs on other platforms, though we are using `gdb` to debug BlockSci on Linux.
