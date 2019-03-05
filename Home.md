@@ -18,7 +18,9 @@
 - [How do I use BlockSci's clustering module?](#toc-clustering-use)
 - [Which heuristic is the clusterer using by default?](#toc-clustering-default-heuristic)
 - [How do I disable change address clustering?](#toc-clustering-disable-change-clustering)
+- [Why do some clusters appear to be empty?](#toc-clustering-empty)
 - [Why is `cluster.size()` slow?](#toc-clustering-size-slow)
+
 
 #### [Analysis / How do I ...?](#toc-analysis)
 
@@ -161,11 +163,19 @@ In v0.6, you can use the `none` heuristic:
 cm = blocksci.cluster.ClusterManager.create_clustering("/directory/where/cluster/files/can/be/stored", chain, blocksci.heuristics.change.none)
 ```
 
+<a name="toc-clustering-empty" />
+
+### Why do some clusters appear to be empty?
+
+Clusters may appear to be empty (with `cluster.size() == 0` and `cluster.transactions() == []`) while  `cluster.type_equiv_size` is greater than 0. This is not a bug, but an artifact of BlockSci's internal deduplication.
+
+For example, assume there is a multisig address with three pubkeys. BlockSci keeps track of the three pubkeys independently of their combined use in a multisig address. During clustering, each of these four addresses (the multisig as well as the three pubkeys) starts in their own cluster. If the individual pubkeys are never used on their own, they'll remain in their single-address cluster. If a method such as `.size()` or `.transactions()` is called for such a cluster, BlockSci will check whether the addresses in the cluster have actually been used. If an address has never been used individually (as in the example above), BlockSci will tell you that the cluster is empty.
+
 <a name="toc-clustering-size-slow" />
 
 ### Why is `cluster.size()` slow?
 
-Clustering works based on [equiv addresses](https://citp.github.io/BlockSci/reference/addresses/equiv_address.html). When calling `cluster.size()`, BlockSci first needs to look up in a database with which address types the equiv addresses are actually used on chain.
+Clustering works based on [equiv addresses](https://citp.github.io/BlockSci/reference/addresses/equiv_address.html) (see above). When calling `cluster.size()`, BlockSci first needs to look up in a database with which address types the equiv addresses are actually used on chain.
 
 Instead, you can use `cluster.type_equiv_size` which does not need to perform the database lookups but simply returns the number of equiv addresses in the cluster.
 
