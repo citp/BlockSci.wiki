@@ -196,6 +196,8 @@ blocksci.get_miner(chain[300005])
 >>> 'SlushPool'
 ```
 
+_Related Issues:_ [#160](https://github.com/citp/BlockSci/issues/160), [#250](https://github.com/citp/BlockSci/issues/250)
+
 <a name="toc-analysis-extract-scriptpubkey-scriptsig" />
 
 ### How do I extract the full scriptPubKey and scriptSig of an output/input?
