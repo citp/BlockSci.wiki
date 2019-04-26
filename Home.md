@@ -26,6 +26,7 @@
 
 - [How can I map addresses to exchanges or pools?](#toc-analysis-tagged-addresses)
 - [How do I extract the full scriptPubKey and scriptSig of an output/input?](#toc-analysis-extract-scriptpubkey-scriptsig)
+- [How can I extract balances of all addresses?](#toc-analysis-extract-balances)
 - [How can I plot the UTXO Age Distribution over time?](#toc-analysis-utxo-age-distribution)
 
 <a name="toc-general" />
@@ -214,6 +215,14 @@ myout.address_type == blocksci.address_type.nonstandard
 myoutput.address.out_script
 >> 'OP_DEPTH OP_1SUB OP_IF OP_RETURN 737069746861736820616e6420796d6f64652c2062726f6772616d6d657273346c796665 OP_ENDIF 0 OP_TOALTSTACK OP_DUP OP_HASH256 efb81cd930d56703304f63d7f94575c4cd17f0985ed2fd126aabf1d866471d2f OP_EQUAL OP_IF 1 OP_TOALTSTACK OP_ENDIF OP_DUP OP_HASH256 9ddd5c986827e8bc5848b4fdc1f8152f597b852ed2429ae7ee2baf7a14096a8f OP_EQUAL OP_IF 1 OP_TOALTSTACK OP_ENDIF OP_DUP OP_HASH256 fda5bd74925349ba07de25db126b9148a7a508e48475c33d2abe7c81a341a3ab OP_EQUAL OP_IF 1 OP_TOALTSTACK OP_ENDIF OP_FROMALTSTACK'
 ```
+
+
+<a name="toc-analysis-extract-balances" />
+
+### How can I extract balances of all addresses?
+
+See [Faster way to get all address balances #264](https://github.com/citp/BlockSci/issues/264)
+
 
 <a name="toc-analysis-utxo-age-distribution" />
 
