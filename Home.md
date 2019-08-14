@@ -14,6 +14,7 @@
 
 #### [Common Issues](#toc-common-issues)
 
+- [BlockSci Diagnostics (v0.6)](#toc-common-issues-blocksci-diagnostics)
 - [Open files limit: Addresses are missing transactions](#toc-common-issues-open-files)
 - [AMI Disk Space](#toc-common-issues-ami-disk-space)
 
@@ -95,6 +96,13 @@ We only provide support for Ubuntu and OSX (MacOS). It may be possible to run Bl
 <a name="toc-common-issues" />
 
 ## Common Issues
+
+<a name="toc-common-issues-blocksci-diagnostics" />
+
+### BlockSci Diagnostics (v0.6)
+
+If you are using the `v0.6` development branch and encounter an issue with your BlockSci setup, you can try running `blocksci_parser YOURCONFIG.json doctor` to diagnose issues.
+Note that this only checks a handful of potential issues and may not be able to identify your specific problem.
 
 <a name="toc-common-issues-open-files" />
 
