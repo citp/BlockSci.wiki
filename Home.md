@@ -273,6 +273,8 @@ See [Updating the UTXO set at each block #108](https://github.com/citp/BlockSci/
 
 ## Development version v0.6
 
+We're currently working on a new version on the `v0.6` branch. This development branch can be unstable at times.
+
 <a name="toc-dev-parser-syntax" />
 
 ### Syntax changes for `blocksci_parser`
