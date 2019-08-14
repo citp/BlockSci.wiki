@@ -27,13 +27,17 @@
 - [Why do some clusters appear to be empty?](#toc-clustering-empty)
 - [Why is `cluster.size()` slow?](#toc-clustering-size-slow)
 
-
 #### [Analysis / How do I ...?](#toc-analysis)
 
 - [How can I map addresses to exchanges or pools?](#toc-analysis-tagged-addresses)
 - [How do I extract the full scriptPubKey and scriptSig of an output/input?](#toc-analysis-extract-scriptpubkey-scriptsig)
 - [How can I extract balances of all addresses?](#toc-analysis-extract-balances)
 - [How can I plot the UTXO Age Distribution over time?](#toc-analysis-utxo-age-distribution)
+
+#### [Development Version v0.6](#toc-dev)
+
+- [Syntax changes for `blocksci_parser`](#toc-dev-parser-syntax)
+
 
 <a name="toc-general" />
 
@@ -264,3 +268,21 @@ See [Faster way to get all address balances #264](https://github.com/citp/BlockS
 
 See [Updating the UTXO set at each block #108](https://github.com/citp/BlockSci/issues/108)
 
+
+<a name="toc-dev" />
+
+## Development version v0.6
+
+<a name="toc-dev-parser-syntax" />
+
+### Syntax changes for `blocksci_parser`
+
+In v0.6 you first need to create a config file (e.g., `btc.json`). The general syntax is:
+
+```bash
+blocksci_parser <config file> generate-config <coin type> <data directory> [--max-block <max block>] [--disk <coin directory>] [--rpc <username> <password> [--address <address>] [--port <port>]]
+```
+
+Run `blocksci_parser help` to get more information about the available options.
+
+Then, you can update the chain by running `blocksci_parser <config file> update`.
