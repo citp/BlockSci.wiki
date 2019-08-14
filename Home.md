@@ -12,7 +12,7 @@
 - [What software do you use to develop BlockSci?](#toc-general-software)
 - [Does BlockSci run on CentOS / Windows / etc.?](#toc-general-os)
 
-#### [Common Issues](#common-issues)
+#### [Common Issues](#toc-common-issues)
 
 - [Open files limit: Addresses are missing transactions](#toc-common-issues-open-files)
 
