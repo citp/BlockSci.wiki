@@ -15,6 +15,7 @@
 #### [Common Issues](#toc-common-issues)
 
 - [Open files limit: Addresses are missing transactions](#toc-common-issues-open-files)
+- [AMI Disk Space](#toc-common-issues-ami-disk-space)
 
 #### [Clustering](#toc-clustering)
 
@@ -102,6 +103,15 @@ We only provide support for Ubuntu and OSX (MacOS). It may be possible to run Bl
 The default open files limit of many Linux distributions (e.g., Ubuntu) is too small for BlockSci.
 This can lead to, among other things, transactions apparently missing from addresses (i.e. when using `addr.txes()`).
 After you have [increased](https://citp.github.io/BlockSci/compiling.html) the open files limit, reparse the chain and those missing transactions should show up.
+
+<a name="toc-common-issues-ami-disk-space" />
+
+### AMI Disk Space
+
+As of August 2019 the default disk size of 500GB of the v0.5 AMI may not suffice anymore, we therefore strongly recommend choosing a larger disk size (e.g., 600 GB) when you first create the instance.
+
+Follow [this guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-modify-volume.html) to increase the disk space of your existing AMI.
+
 
 <a name="toc-clustering" />
 
