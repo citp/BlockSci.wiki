@@ -12,6 +12,10 @@
 - [What software do you use to develop BlockSci?](#toc-general-software)
 - [Does BlockSci run on CentOS / Windows / etc.?](#toc-general-os)
 
+#### [Common Issues](#common-issues)
+
+- [Open files limit: Addresses are missing transactions](#toc-common-issues-open-files)
+
 #### [Clustering](#toc-clustering)
 
 - [Does BlockSci provide state-of-the-art clustering?](#toc-clustering-overview)
@@ -86,6 +90,18 @@ We don't have any recommendations for IDEs on other platforms, though we are usi
 ### Does BlockSci run on CentOS / Windows / etc.?
 
 We only provide support for Ubuntu and OSX (MacOS). It may be possible to run BlockSci on other platforms by manually compiling the various dependencies.
+
+<a name="toc-common-issues" />
+
+## Common Issues
+
+<a name="toc-common-issues-open-files" />
+
+### Open files limit: Addresses are missing transactions
+
+The default open files limit of many Linux distributions (e.g., Ubuntu) is too small for BlockSci.
+This can lead to, among other things, transactions apparently missing from addresses (i.e. when using `addr.txes()`).
+After you have [increased](https://citp.github.io/BlockSci/compiling.html) the open files limit, reparse the chain and those missing transactions should show up.
 
 <a name="toc-clustering" />
 
