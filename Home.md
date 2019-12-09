@@ -26,6 +26,7 @@
 - [How do I disable change address clustering?](#toc-clustering-disable-change-clustering)
 - [Why do some clusters appear to be empty?](#toc-clustering-empty)
 - [Why is `cluster.size()` slow?](#toc-clustering-size-slow)
+- [How do I use BlockSci's tagging feature?](#toc-clustering-tagging)
 
 #### [Analysis / How do I ...?](#toc-analysis)
 
@@ -217,6 +218,33 @@ For example, assume there is a multisig address with three pubkeys. BlockSci kee
 Clustering works based on [equiv addresses](https://citp.github.io/BlockSci/reference/addresses/equiv_address.html) (see above). When calling `cluster.size()`, BlockSci first needs to look up in a database with which address types the equiv addresses are actually used on chain.
 
 Instead, you can use `cluster.type_equiv_size` which does not need to perform the database lookups but simply returns the number of equiv addresses in the cluster.
+
+<a name="toc-clustering-tagging" />
+
+### How do I use BlockSci's tagging feature?
+
+You can pass an `{address: tag}` dictionary to `blocksci.cluster.ClusterManager.tagged_clusters(<tags>)` function to retrieve an iterator over all clusters that contain tagged addresses. See below for an example that uses a [graphsense-tagpack](https://github.com/graphsense/graphsense-tagpacks/) for [tags](https://github.com/graphsense/graphsense-tagpacks/blob/master/packs/walletexplorer.yaml) from walletexplorer.com.
+
+```python3
+import yaml
+
+def import_from_tagpack(chain, filename):
+    tag_file = open(filename, "r")
+    data = yaml.safe_load(tag_file)
+    
+    tags = {chain.address_from_string(x['address']): str(x['label']) for x in data['tags']}
+
+    print(data['description'])
+    print("Curated by {}\n".format(data['creator']))
+    print("Successfully loaded {} tags.".format(len(tags)))
+    
+    return tags
+
+tags = import_from_tagpack(chain, "data/walletexplorer.yaml")
+tagged_clusters = cm.tagged_clusters(tags).to_list()
+```
+
+Refer to the documentation for more information about the [`TaggedCluster` and `TaggedAddress` classes](https://citp.github.io/BlockSci/reference/clustering/tagging.html).
 
 <a name="toc-analysis" />
 
