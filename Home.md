@@ -54,7 +54,7 @@ Documentation for the Python interface is [available here](https://citp.github.i
 
 ### Does BlockSci support cryptocurrency _XYZ?_
 
-BlockSci supports many cryptocurrencies that are similar to Bitcoin (e.g., they forked Bitcoin's codebase and made no modifications to the data model). BlockSci comes with a disk parser that is highly optimized for Bitcoin, and a RPC parser that should work with most forks of Bitcoin (but is much slower than the disk parser).
+BlockSci can support many cryptocurrencies that are similar to Bitcoin (e.g., they forked Bitcoin's codebase and made no modifications to the data model). BlockSci comes with a disk parser that is highly optimized for Bitcoin, and a RPC parser that should work with forks of Bitcoin (but is much slower than the disk parser).
 
 The disk parser can break when a cryptocurrency changes the data format, adds new consensus rules or otherwise changes the rules of how blocks and transactions are created.
 
@@ -172,7 +172,7 @@ cm = blocksci.cluster.ClusterManager("/directory/where/cluster/files/can/be/stor
 By default, the clusterer is using the following two heuristics:
 
 - Multi-Input: Inputs that are co-spent in the same transaction are clustered together, _unless_ the transaction looks like a CoinJoin transaction.
-- Legacy Change: If there is an output that has less value than any of the inputs and was the first output to send coins to the associated address, it is clustered as the change address.
+- Legacy Change: If there is an output that has less value than any of the inputs and was the first output to send coins to the associated address, it is clustered as the change address. (In v0.6 no change address clustering is performed by default).
 
 <a name="toc-clustering-change-address-heuristics" />
 
@@ -217,7 +217,7 @@ For example, assume there is a multisig address with three pubkeys. BlockSci kee
 
 Clustering works based on [equiv addresses](https://citp.github.io/BlockSci/reference/addresses/equiv_address.html) (see above). When calling `cluster.size()`, BlockSci first needs to look up in a database with which address types the equiv addresses are actually used on chain.
 
-Instead, you can use `cluster.type_equiv_size` which does not need to perform the database lookups but simply returns the number of equiv addresses in the cluster.
+You can use `cluster.type_equiv_size` which does not perform the database lookups but simply returns the number of equiv addresses in the cluster.
 
 <a name="toc-clustering-tagging" />
 
