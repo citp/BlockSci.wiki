@@ -14,7 +14,7 @@
 
 #### [Common Issues](#toc-common-issues)
 
-- [BlockSci Diagnostics (v0.6)](#toc-common-issues-blocksci-diagnostics)
+- [Diagnostics](#toc-common-issues-blocksci-diagnostics)
 - [Open files limit: Addresses are missing transactions](#toc-common-issues-open-files)
 - [AMI Disk Space](#toc-common-issues-ami-disk-space)
 
@@ -35,10 +35,6 @@
 - [How can I extract balances of all addresses?](#toc-analysis-extract-balances)
 - [How can I plot the UTXO Age Distribution over time?](#toc-analysis-utxo-age-distribution)
 
-#### [Development Version v0.6](#toc-dev)
-
-- [Syntax changes for `blocksci_parser`](#toc-dev-parser-syntax)
-
 
 <a name="toc-general" />
 
@@ -56,7 +52,7 @@ Documentation for the Python interface is [available here](https://citp.github.i
 
 BlockSci can support many cryptocurrencies that are similar to Bitcoin (e.g., they forked Bitcoin's codebase and made no modifications to the data model). BlockSci comes with a disk parser that is highly optimized for Bitcoin, and a RPC parser that should work with forks of Bitcoin (but is much slower than the disk parser).
 
-The disk parser can break when a cryptocurrency changes the data format, adds new consensus rules or otherwise changes the rules of how blocks and transactions are created.
+Please be aware that the parser can easily break when a cryptocurrency changes the data format, adds new consensus rules or otherwise changes the rules of how blocks and transactions are created.
 
 <a name="toc-general-monero" />
 
@@ -104,9 +100,9 @@ We only provide support for Ubuntu and OSX (MacOS). It may be possible to run Bl
 
 <a name="toc-common-issues-blocksci-diagnostics" />
 
-### BlockSci Diagnostics (v0.6)
+### Diagnostics
 
-If you are using the `v0.6` development branch and encounter an issue with your BlockSci setup, you can try running `blocksci_parser YOURCONFIG.json doctor` to diagnose issues.
+If you encounter an issue with your BlockSci setup, you can try running `blocksci_parser YOURCONFIG.json doctor` to diagnose issues.
 Note that this only checks a handful of potential issues and may not be able to identify your specific problem.
 
 <a name="toc-common-issues-open-files" />
@@ -115,7 +111,7 @@ Note that this only checks a handful of potential issues and may not be able to 
 
 The default open files limit of many Linux distributions (e.g., Ubuntu) is too small for BlockSci.
 This can lead to, among other things, transactions apparently missing from addresses (i.e. when using `addr.txes()`).
-After you have [increased](https://citp.github.io/BlockSci/compiling.html) the open files limit, reparse the chain and those missing transactions should show up.
+After you have [increased](https://citp.github.io/BlockSci/compiling.html) the open files limit, reparse the chain.
 
 <a name="toc-common-issues-ami-disk-space" />
 
@@ -134,7 +130,7 @@ Follow [this guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-modi
 
 ### Does BlockSci provide state-of-the-art clustering?
 
-BlockSci provides the fundamental building blocks of address clustering: multi-input clustering with CoinJoin detection and change address clustering with support for various different change address heuristics.
+BlockSci provides the fundamental building blocks of address clustering: multi-input clustering with CoinJoin detection and change address clustering with support for various different change address heuristics (disabled by default).
 
 There are, however, many corner cases (e.g., MtGox allowing users to import their private keys, breaking the multi-input heuristic) that require special treatment to prevent the occurrence of "superclusters". Superclusters are extremely large clusters that occur when different clusters collapse into each other due to over-eager address linking. To some degree, address clustering today is more art than science, and building a highly accurate clustering module, while possible, is not in the current roadmap for BlockSci. Anything that goes beyond the basic address clustering described above, you'll need to implement yourself.
 
@@ -154,7 +150,7 @@ If you haven't used the clusterer before, you'll need to first create a clusteri
 
 ```python
 import blocksci
-chain = blocksci.chain("/path/to/blocksci/data/") # in v0.6 this needs to point to the config file
+chain = blocksci.chain("/path/to/blocksci/config.json")
 
 cm = blocksci.cluster.ClusterManager.create_clustering("/directory/where/cluster/files/can/be/stored", chain)
 ```
@@ -169,10 +165,7 @@ cm = blocksci.cluster.ClusterManager("/directory/where/cluster/files/can/be/stor
 
 ### Which heuristic is the clusterer using by default?
 
-By default, the clusterer is using the following two heuristics:
-
-- Multi-Input: Inputs that are co-spent in the same transaction are clustered together, _unless_ the transaction looks like a CoinJoin transaction.
-- Legacy Change: If there is an output that has less value than any of the inputs and was the first output to send coins to the associated address, it is clustered as the change address. (In v0.6 no change address clustering is performed by default).
+By default, the clusterer is using the multi-input heuristic: inputs that are co-spent in the same transaction are clustered together, _unless_ the transaction looks like a CoinJoin transaction.
 
 <a name="toc-clustering-change-address-heuristics" />
 
@@ -190,15 +183,6 @@ cm = blocksci.cluster.ClusterManager.create_clustering("/directory/where/cluster
 
 ### How do I disable change address clustering?
 
-Currently, you need to use the following workaround to disable change address clustering:
-
-```python
-no_change_heuristic = blocksci.heuristics.change.legacy() - blocksci.heuristics.change.legacy()
-cm = blocksci.cluster.ClusterManager.create_clustering("/directory/where/cluster/files/can/be/stored", chain, no_change_heuristic)
-```
-
-In v0.6, you can use the `none` heuristic:
-
 ```python
 cm = blocksci.cluster.ClusterManager.create_clustering("/directory/where/cluster/files/can/be/stored", chain, blocksci.heuristics.change.none)
 ```
@@ -207,7 +191,7 @@ cm = blocksci.cluster.ClusterManager.create_clustering("/directory/where/cluster
 
 ### Why do some clusters appear to be empty?
 
-Clusters may appear to be empty (with `cluster.size() == 0` and `cluster.transactions() == []`) while  `cluster.type_equiv_size` is greater than 0. This is not a bug, but an artifact of BlockSci's internal deduplication.
+Some clusters may appear to be empty (with `cluster.size() == 0` and `cluster.transactions() == []`) while `cluster.type_equiv_size` is 1. This is not a bug, but an artifact of BlockSci's internal deduplication.
 
 For example, assume there is a multisig address with three pubkeys. BlockSci keeps track of the three pubkeys independently of their combined use in a multisig address. During clustering, each of these four addresses (the multisig as well as the three pubkeys) starts in their own cluster. If the individual pubkeys are never used on their own, they'll remain in their single-address cluster. If a method such as `.size()` or `.transactions()` is called for such a cluster, BlockSci will check whether the addresses in the cluster have actually been used. If an address has never been used individually (as in the example above), BlockSci will tell you that the cluster is empty.
 
@@ -215,9 +199,9 @@ For example, assume there is a multisig address with three pubkeys. BlockSci kee
 
 ### Why is `cluster.size()` slow?
 
-Clustering works based on [equiv addresses](https://citp.github.io/BlockSci/reference/addresses/equiv_address.html) (see above). When calling `cluster.size()`, BlockSci first needs to look up in a database with which address types the equiv addresses are actually used on chain.
+Clustering works based on [equiv addresses](https://citp.github.io/BlockSci/reference/addresses/equiv_address.html) (see above). When calling `cluster.size()`, BlockSci looks up in a database with which address types the equiv addresses are actually used on chain.
 
-You can use `cluster.type_equiv_size` which does not perform the database lookups but simply returns the number of equiv addresses in the cluster.
+`cluster.type_equiv_size` does not perform this check but simply returns the number of equiv addresses in the cluster. 
 
 <a name="toc-clustering-tagging" />
 
@@ -295,24 +279,3 @@ See [Faster way to get all address balances #264](https://github.com/citp/BlockS
 ### How can I plot the UTXO Age Distribution over time?
 
 See [Updating the UTXO set at each block #108](https://github.com/citp/BlockSci/issues/108)
-
-
-<a name="toc-dev" />
-
-## Development version v0.6
-
-We're currently working on a new version on the `v0.6` branch. This development branch can be unstable at times.
-
-<a name="toc-dev-parser-syntax" />
-
-### Syntax changes for `blocksci_parser`
-
-In v0.6 you first need to create a config file (e.g., `btc.json`). The general syntax is:
-
-```bash
-blocksci_parser <config file> generate-config <coin type> <data directory> [--max-block <max block>] [--disk <coin directory>] [--rpc <username> <password> [--address <address>] [--port <port>]]
-```
-
-Run `blocksci_parser help` to get more information about the available options.
-
-Then, you can update the chain by running `blocksci_parser <config file> update`.
